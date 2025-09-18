@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ post.sarlavha }}</title>
+</head>
+<body>
+    <h1>{{ post.sarlavha }}</h1>
+    <p>{{ post.matn }}</p>
+    <a href="{% url 'post_update' post.pk %}">Tahrirlash</a>
+    <a href="{% url 'delete_post' post.pk %}">O‘chirish</a>
+
+    <h2>Izohlar</h2>
+    <ul>
+        {% for comment in comments %}
+            <li>{{ comment.muallif }}: {{ comment.matn }}
+                <a href="{% url 'delete_comment' comment.pk %}">O‘chirish</a>
+            </li>
+        {% empty %}
+            <li>Izoh yo‘q</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Izoh qo‘shish</h3>
+    <form method="POST" action="{% url 'add_comment' post.pk %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Qo‘shish</button>
+    </form>
+    <a href="{% url 'home' %}">Orqaga</a>
+</body>
+</html>

@@ -1,0 +1,476 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Sobirov - iPortfolio </title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="{% static 'assets/img/favicon.png' %}"
+ rel="icon">
+  <link href="{% static 'assets/img/apple-touch-icon.png' %}"
+ rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="{% static 'https://fonts.googleapis.com' %}"
+ rel="preconnect">
+  <link href="{% static 'https://fonts.gstatic.com' %}"
+ rel="preconnect" crossorigin>
+  <link href='https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap' 
+ rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}"
+ rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}"
+ rel="stylesheet">
+  <link href="{% static 'assets/vendor/aos/aos.css' %}"
+ rel="stylesheet">
+  <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}"
+ rel="stylesheet">
+  <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}"
+ rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'assets/css/main.css' %}"
+ rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: iPortfolio
+  * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
+  * Updated: Jun 29 2024 with Bootstrap v5.3.3
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+</head>
+
+<body class="index-page">
+
+<header id="header" class="header dark-background d-flex flex-column">
+    <i class="header-toggle d-xl-none bi bg-light"></i>
+
+    <!-- Profil rasmi -->
+    <div class="profile-img">
+        {% if profile.rasm %}
+            <img src="{{ profile.rasm.url }}" alt="" class="img-fluid rounded-circle">
+        {% else %}
+            <img src="{% static 'assets/img/mansurbek.jpg' %}" alt="" class="img-fluid rounded-circle">
+        {% endif %}
+    </div>
+
+  
+
+
+
+    <!-- Ism -->
+    <div class="username text-center mt-2">
+      <h3 class="sitename text-white" style="margin-top: 10px; font-weight: 500; color: #ffffff; letter-spacing: 1px; font-size: 1.6rem; font-family: 'Arial', sans-serif;">
+          {{ FoydalanuvchiProfil.foydalanuvchi.first_name }} {{ FoydalanuvchiProfil.foydalanuvchi.last_name }}
+      </h3>
+      <!-- Agar username ham chiqarilsa -->
+      <p class="text-secondary" style="margin-top: 10px; font-weight: 500; color: #ffffff; letter-spacing: 1px; font-size: 1.6rem; font-family: 'Arial', sans-serif;">
+          {{ FoydalanuvchiProfil.foydalanuvchi.username }}
+      </p>
+    </div>
+
+
+    <!-- Social linklar -->
+    <div class="social-links text-center">
+        {% if FoydalanuvchiProfil.twitter %}<a href="{{ FoydalanuvchiProfil.twitter }}" class="twitter"><i class="bi bi-twitter-x"></i></a>{% endif %}
+        {% if FoydalanuvchiProfil.facebook %}<a href="{{ FoydalanuvchiProfil.facebook }}" class="facebook"><i class="bi bi-facebook"></i></a>{% endif %}
+        {% if FoydalanuvchiProfil.instagram %}<a href="{{ FoydalanuvchiProfil.instagram }}" class="instagram"><i class="bi bi-instagram"></i></a>{% endif %}
+        {% if FoydalanuvchiProfil.telegram %}<a href="{{ FoydalanuvchiProfil.telegram }}" class="telegram"><i class="bi bi-telegram"></i></a>{% endif %}
+        {% if FoydalanuvchiProfil.github %}<a href="{{ FoydalanuvchiProfil.github }}" class="github"><i class="bi bi-github"></i></a>{% endif %}
+        
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <!-- <li><a href="/accounts/"><i class="bi bi-people navicon"></i> Accounts</a></li> -->
+        <li><a href="#hero"><i class="bi bi-house navicon"></i>Home</a></li>
+        <li><a href="#about"><i class="bi bi-person navicon"></i> About</a></li>
+        <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i> Resume</a></li>
+        <li><a href="#portfolio"><i class="bi bi-grid navicon"></i> Portfolio</a></li>
+        <li><a href="#skills"><i class="bi bi-bar-chart navicon"></i> Skills</a></li>
+        <li><a href="#contact"><i class="bi bi-envelope navicon"></i> Contact</a></li>
+        <li><a href="/login/"><i class="bi bi-box-arrow-in-right navicon"></i> Login</a></li>
+        <li><a href="/register/"><i class="bi bi-person-plus navicon"></i> Register</a></li>
+        <li><a href="/profile/edit/"><i class="bi bi-pencil-square navicon"></i> Edit Profile</a></li>
+        <li><a href="/admin/"><i class="bi bi-speedometer2 navicon"></i> Admin</a></li>
+
+      </ul>
+    </nav>
+</header>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'profile' %}">Profil</a>
+        <a href="{% url 'logout' %}">Chiqish</a>
+    {% else %}
+        <a href="{% url 'login' %}">Kirish</a>
+        <a href="{% url 'register' %}">Ro‘yxatdan o‘tish</a>
+    {% endif %}
+
+  <main class="main">
+    <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background">
+
+      <img src="{% static 'assets/img/sobirovv.jpg' %}" alt="" data-aos="fade-in" class="">
+
+
+
+    </section><!-- /Hero Section -->
+
+
+
+ <section id="about" class="about section">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>About</h2>
+    <p>{{ FoydalanuvchiProfil.bioo }}</p>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row gy-4 justify-content-center">
+
+      <!-- Profil rasm -->
+      <div class="col-lg-4">
+        {% if FoydalanuvchiProfil.rasm %}
+          <img src="{{ FoydalanuvchiProfil.rasm.url }}" class="img-fluid" alt="">
+        {% else %}
+          <img src="{% static 'assets/img/default-avatar.jpg' %}" class="img-fluid" alt="">
+        {% endif %}
+      </div>
+
+      <!-- Malumotlar -->
+      <div class="col-lg-8 content">
+        <h2>Web Developer.</h2>
+        <p class="fst-italic py-3">{{ FoydalanuvchiProfil.bio }}</p>
+
+        <div class="row">
+          <div class="col-lg-6">
+            <ul>
+              {% if FoydalanuvchiProfil.tugilgan_sana %}<li><i class="bi bi-chevron-right"></i> <strong>Tug'ilgan kun:</strong> <span>{{ FoydalanuvchiProfil.tugilgan_sana }}</span></li>{% endif %}
+              {% if FoydalanuvchiProfil.website %}<li><i class="bi bi-chevron-right"></i> <strong>Website:</strong> <span>{{ FoydalanuvchiProfil.website }}</span></li>{% endif %}
+              {% if FoydalanuvchiProfil.telefon %}<li><i class="bi bi-chevron-right"></i> <strong>Telefon:</strong> <span>{{ FoydalanuvchiProfil.telefon }}</span></li>{% endif %}
+              {% if FoydalanuvchiProfil.shahar %}<li><i class="bi bi-chevron-right"></i> <strong>Shahar:</strong> <span>{{ FoydalanuvchiProfil.shahar }}</span></li>{% endif %}
+            </ul>
+          </div>
+          <div class="col-lg-6">
+            <ul>
+              {% if FoydalanuvchiProfil.yosh %}<li><i class="bi bi-chevron-right"></i> <strong> Yosh:</strong> <span>{{ FoydalanuvchiProfil.yosh }}</span></li>{% endif %}
+              {% if FoydalanuvchiProfil.level %}<li><i class="bi bi-chevron-right"></i> <strong>Level:</strong> <span>{{ FoydalanuvchiProfil.level }}</span></li>{% endif %}
+              {% if FoydalanuvchiProfil.email %}<li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>{{ FoydalanuvchiProfil.email }}</span></li>{% endif %}
+              {% if FoydalanuvchiProfil.freelance %}<li><i class="bi bi-chevron-right"></i> <strong>Freelance:</strong> <span>{{ FoydalanuvchiProfil.freelance }}</span></li>{% endif %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a href="{% url 'download_about_pdf' %}" class="btn btn-primary">
+    📥 PDF Yuklab olish
+</a>
+
+    <!-- Stats Section -->
+  <section id="stats" class="stats section">
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row gy-4">
+      {% for stat in stats %}
+        <div class="col-lg-3 col-md-6">
+          <div class="stats-item">
+            {% if stat.icon %}
+              <i class="bi {{ stat.icon }}"></i>
+            {% endif %}
+            <span data-purecounter-start="0" data-purecounter-end="{{ stat.qiymat }}" data-purecounter-duration="1" class="purecounter"></span>
+            <p><strong>{{ stat.nomi }}</strong> <span>{{ stat.tavsif }}</span></p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<!-- /Stats Section -->
+
+
+<section id="resume" class="resume section">
+
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Resume</h2>
+    <p>{{ resume.description }}</p>
+  </div><!-- End Section Title -->
+
+  <div class="container">
+
+    <div class="row">
+
+      <!-- Chap tomonda umumiy ma'lumot va ta'lim -->
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+        
+        <!-- Umumiy ma'lumot -->
+        <h3 class="resume-title">Umumiy ma'lumot</h3>
+        {% if UmumiyMalumot %}
+        <div class="resume-item pb-0">
+          <h4>{{ UmumiyMalumot.toliq_ism }}</h4>
+          <p><em>{{ UmumiyMalumot.tavsif }}</em></p>
+          <ul>
+            <li>{{ UmumiyMalumot.manzil }}</li>
+            <li>{{ UmumiyMalumot.telefon }}</li>
+            <li>{{ UmumiyMalumot.email }}</li>
+          </ul>
+        </div>
+        {% endif %}
+        <!-- End Umumiy ma'lumot -->
+
+        <!-- Ta'lim -->
+        <h3 class="resume-title">Ta'lim</h3>
+        {% for talimlar in talimlar %}
+        <div class="resume-item">
+          <h4>{{ talimlar.daraja }}</h4>
+          <h5>{{ talimlar.boshlanish_yili }} - {{ talimlar.tugash_yili|default:"Hozirgi" }}</h5>
+          <p><em>{{ talimlar.muassasa }}</em></p>
+          <p>{{ talimlar.tavsif }}</p>
+        </div>
+        {% empty %}
+        <p>Hali ta'lim ma'lumotlari kiritilmagan.</p>
+        {% endfor %}
+        <!-- End Ta'lim -->
+
+      </div>
+
+      <!-- O‘ng tomonda ish tajribasi -->
+      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+        <h3 class="resume-title">Ish tajribasi</h3>
+        {% for tajribalar in tajribalar %}
+        <div class="resume-item">
+          <h4>{{ tajribalar.lavozim }}</h4>
+          <h5>{{ tajribalar.boshlanish_yili }} - {{ tajribalar.tugash_yili|default:"Hozirgi" }}</h5>
+          <p><em>{{ tajribalar.kompaniya }}</em></p>
+          <ul>
+            <li>{{ tajribalar.tavsif }}</li>
+          </ul>
+        </div>
+        {% empty %}
+        <p>Hali ish tajribasi kiritilmagan.</p>
+        {% endfor %}
+      </div>
+
+    </div>
+
+  </div>
+
+</section><!-- /Resume Section -->
+
+
+
+    <!-- partfoliya  -->
+
+<section id="portfolio" class="portfolio section light-background">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Portfolio</h2>
+    <p>{{ PortfolioSection.description }}</p>
+  </div>
+
+  <div class="container">
+    <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+
+      <!-- Portfolio Filters -->
+      <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
+        <li data-filter="*" class="filter-active">All</li>
+        {% for category in PortfolioCategory  %}
+          <li data-filter=".filter-{{ category.slug }}">{{ category.name }}</li>
+        {% endfor %}
+      </ul>
+
+      <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
+        {% for item in PortfolioItem  %}
+        <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-{{ item.category.slug }}">
+          <div class="portfolio-content h-100">
+            <img src="{{ item.image.url }}" class="img-fluid" alt="{{ item.title }}">
+            <div class="portfolio-info">
+              <h4>{{ item.title }}</h4>
+              <p>{{ item.description }}</p>
+              <a href="{{ item.image.url }}" title="{{ item.title }}" data-gallery="portfolio-gallery-{{ item.gallery_name }}" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+              <a href="{% url 'portfolio_detail' item.id %}" title="More Details" class="details-link"></a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+    <!-- Skills Section -->
+<section id="skills" class="skills section">
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Skills</h2>
+    <p>Men o‘zlashtirgan asosiy ko‘nikmalar</p>
+  </div><!-- End Section Title -->
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+    <div class="row skills-content skills-animation">
+
+      {% for skill in skills %}
+      <div class="col-lg-6">
+        <div class="progress">
+          <span class="skill"><span>{{ skill.name }}</span> <i class="val">{{ skill.percentage }}%</i></span>
+          <div class="progress-bar-wrap">
+            <div class="progress-bar" role="progressbar" aria-valuenow="{{ skill.percentage }}" aria-valuemin="0" aria-valuemax="100"></div>
+          </div>
+        </div><!-- End Skills Item -->
+      </div>
+      {% endfor %}
+
+    </div>
+
+  </div>
+</section>
+ 
+
+    <!-- Contact Section -->
+ <section id="contact" class="contact section">
+
+
+
+
+  <!-- Section Title -->
+  <div class="container section-title" data-aos="fade-up">
+    <h2>Contact</h2>
+    <p>Qiyinchiliklar — muvaffaqiyat sari olib boradigan yo‘lning bir qismi. Muhimi, ularni yengib o‘tish va maqsad sari intilishdir.</p>
+  </div>
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+    <div class="row gy-4">
+
+      <div class="col-lg-5">
+        <div class="info-wrap">
+          <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
+            <i class="bi bi-geo-alt flex-shrink-0"></i>
+            <div>
+              <h3>Address</h3>
+              <p>{{ contactInfo.address }}</p>
+            </div>
+          </div>
+
+          <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
+            <i class="bi bi-telephone flex-shrink-0"></i>
+            <div>
+              <h3>Call Us</h3>
+              <p>{{ contactInfo.phone }}</p>
+            </div>
+          </div>
+
+          <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
+            <i class="bi bi-envelope flex-shrink-0"></i>
+            <div>
+              <h3>Email Us</h3>
+              <p>{{ contactInfo.email }}</p>
+            </div>
+          </div>
+
+          {% if contactInfo.map_embed_url %}
+          <iframe
+            src="{{ contactInfo.map_embed_url }}"
+            width="100%"
+            height="270"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <form action="{% url 'contact' %}" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+          {% csrf_token %}
+          <div class="row gy-4">
+            <div class="col-md-6">
+              <label for="name-field" class="pb-2">Sizning ismingiz</label>
+              <input type="text" name="name" id="name-field" class="form-control" required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="email-field" class="pb-2">Sizning Emailgiz</label>
+              <input type="email" class="form-control" name="email" id="email-field" required>
+            </div>
+
+            <div class="col-md-12">
+              <label for="subject-field" class="pb-2">Mavzu</label>
+              <input type="text" class="form-control" name="subject" id="subject-field" required>
+            </div>
+
+            <div class="col-md-12">
+              <label for="message-field" class="pb-2">Xabar</label>
+              <textarea class="form-control" name="message" rows="10" id="message-field" required></textarea>
+            </div>
+
+            <div class="col-md-12 text-center">
+              <div class="loading">Yuklanmoqda</div>
+              <div class="error-message"></div>
+              <div class="sent-message">Sizning xabaringiz yuborildi. Rahmat!</div>
+              <button type="submit">Xabar yuborish</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+  <footer id="footer" class="footer position-relative light-background">
+
+    <div class="container">
+      <div class="copyright text-center ">
+        <p>© <span>Mualliflik huquqi</span> <strong class="px-1 sitename">iPortfolio</strong> <span>Barcha huquqlar himoyalangan</span></p>
+      </div>
+      <div class="credits">
+        <!-- All the links in the footer should remain intact. -->
+        <!-- You can delete the links only if you've purchased the pro version. -->
+        <!-- Licensing information: https://bootstrapmade.com/license/ -->
+        <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
+        tomonidan ishlab chiqilgan <a href="{% static 'https://bootstrapmade.com/' %}"
+>BootstrapMade</a> tomonidan tarqatilgan <a href="{% static 'https://themewagon.com' %}"
+>ThemeWagon</a>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="{% static '#' %}"
+ id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="{% static 'assets/vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/php-email-form/validate.js' %}"></script>
+  <script src="{% static 'assets/vendor/aos/aos.js' %}"></script>
+  <script src="{% static 'assets/vendor/typed.js/typed.umd.js' %}"></script>
+  <script src="{% static 'assets/vendor/purecounter/purecounter_vanilla.js' %}"></script>
+  <script src="{% static 'assets/vendor/waypoints/noframework.waypoints.js' %}"></script>
+  <script src="{% static 'assets/vendor/glightbox/js/glightbox.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/imagesloaded/imagesloaded.pkgd.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/isotope-layout/isotope.pkgd.min.js' %}"></script>
+  <script src="{% static 'assets/vendor/swiper/swiper-bundle.min.js' %}"></script>
+
+  <!-- Main JS File -->
+  <script src="{% static 'assets/js/main.js' %}"></script>
+
+</body>
+
+</html>

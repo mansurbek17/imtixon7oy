@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+</head>
+<body>
+
+    <h1>{{ ism }}</h1>
+    <h3>{{ level }} | {{ freelance }}</h3>
+
+    <div class="photo">
+        {% if photo %}
+            <img src="{{ photo }}" alt="Profil rasmi">
+        {% endif %}
+    </div>
+
+    <div class="info">
+        <p><b>Foydalanuvchi:</b> {{ username }}</p>
+        <p><b>Tug'ilgan sana:</b> {{ tugilgan_sana }}</p>
+        <p><b>Shahar:</b> {{ shahar }}</p>
+        <p><b>Yosh:</b> {{ yosh }}</p>
+        <p><b>Telefon:</b> {{ telefon }}</p>
+        <p><b>Email:</b> {{ email }}</p>
+        <p>{{ bio }}</p>
+        <p>{{ bioo }}</p>
+    </div>
+
+    <div class="social">
+        {% if facebook %}<a href="{{ facebook }}">Facebook</a>{% endif %}
+        {% if instagram %}<a href="{{ instagram }}">Instagram</a>{% endif %}
+        {% if telegram %}<a href="{{ telegram }}">Telegram</a>{% endif %}
+        {% if github %}<a href="{{ github }}">Github</a>{% endif %}
+    </div>
+
+</body>
+</html>
