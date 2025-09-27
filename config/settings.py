@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-$jd_mv9^9u0au5-w)4cx9+1^-yr&q540-vuhgxsd86y34g@+r$
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [ '*' , '209.38.252.156']
 from pathlib import Path
 
 import os
